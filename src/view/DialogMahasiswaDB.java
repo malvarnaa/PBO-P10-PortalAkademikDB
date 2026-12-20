@@ -24,7 +24,7 @@ public class DialogMahasiswaDB extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
 
-        String[] kolom = {"NIM", "Nama Mahasiswa", "Program Studi", "Angkatan"};
+        String[] kolom = {"NIM", "Nama Mahasiswa", "Program Studi", "Angkatan", "Email"};
         tableModel = new DefaultTableModel(kolom, 0);
         tblMahasiswa.setModel(tableModel);
 
@@ -35,7 +35,9 @@ public class DialogMahasiswaDB extends javax.swing.JDialog {
     
     private void tampilData() {
         tableModel.setRowCount(0);
-        String sql = "SELECT nim, nama, prodi, angkatan FROM tb_mahasiswa ORDER BY nim ASC";
+
+        String sql = "SELECT nim, nama, prodi, angkatan, email "
+                   + "FROM tb_mahasiswa ORDER BY nim ASC";
 
         try (Connection conn = KoneksiDB.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
@@ -46,16 +48,25 @@ public class DialogMahasiswaDB extends javax.swing.JDialog {
                     rs.getString("nim"),
                     rs.getString("nama"),
                     rs.getString("prodi"),
-                    rs.getInt("angkatan")
+                    rs.getInt("angkatan"),
+                    rs.getString("email")
                 };
+
                 tableModel.addRow(baris);
             }
-            lblStatusDB.setText("Terhubung ke db_ft_unigal (" + tableModel.getRowCount() + " baris)");
+
+            lblStatusDB.setText(
+                "Terhubung ke db_ft_unigal (" +
+                tableModel.getRowCount() + " baris)"
+            );
+
         } catch (SQLException e) {
             lblStatusDB.setText("Koneksi Gagal!");
+
             JOptionPane.showMessageDialog(this,
                 "Gagal memuat data: " + e.getMessage(),
-                "Database Error", JOptionPane.ERROR_MESSAGE);
+                "Database Error",
+                JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -83,6 +94,8 @@ public class DialogMahasiswaDB extends javax.swing.JDialog {
         btnReset = new javax.swing.JButton();
         btnTutup = new javax.swing.JButton();
         cmbProdi = new javax.swing.JComboBox<>();
+        jLabel6 = new javax.swing.JLabel();
+        txtEmail = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblMahasiswa = new javax.swing.JTable();
         lblStatusDB = new javax.swing.JLabel();
@@ -125,6 +138,8 @@ public class DialogMahasiswaDB extends javax.swing.JDialog {
 
         cmbProdi.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Sistem Informasi", "Teknik Sipil", "Teknik Industri", "Teknik Mesin" }));
 
+        jLabel6.setText("Email");
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -133,13 +148,23 @@ public class DialogMahasiswaDB extends javax.swing.JDialog {
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(btnSimpan)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnRefresh)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnReset)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 252, Short.MAX_VALUE)
+                        .addComponent(btnTutup))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel2)
-                            .addComponent(jLabel1))
+                            .addComponent(jLabel1)
+                            .addComponent(jLabel6))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(txtNim)
-                            .addComponent(cmbProdi, 0, 221, Short.MAX_VALUE))
+                            .addComponent(cmbProdi, 0, 221, Short.MAX_VALUE)
+                            .addComponent(txtEmail))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel4)
@@ -147,15 +172,7 @@ public class DialogMahasiswaDB extends javax.swing.JDialog {
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtNama)
-                            .addComponent(txtAngkatan)))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(btnSimpan)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnRefresh)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnReset)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 252, Short.MAX_VALUE)
-                        .addComponent(btnTutup)))
+                            .addComponent(txtAngkatan))))
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
@@ -175,11 +192,15 @@ public class DialogMahasiswaDB extends javax.swing.JDialog {
                     .addComponent(jLabel4))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnSimpan)
                     .addComponent(btnRefresh)
                     .addComponent(btnReset)
                     .addComponent(btnTutup))
-                .addContainerGap(36, Short.MAX_VALUE))
+                .addGap(27, 27, 27))
         );
 
         tblMahasiswa.setModel(new javax.swing.table.DefaultTableModel(
@@ -218,7 +239,7 @@ public class DialogMahasiswaDB extends javax.swing.JDialog {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(lblStatusDB)
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -226,18 +247,35 @@ public class DialogMahasiswaDB extends javax.swing.JDialog {
 
     private void btnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanActionPerformed
         // TODO add your handling code here:
-        String nim         = txtNim.getText().trim();
-        String nama        = txtNama.getText().trim();
-        String prodi       = String.valueOf(cmbProdi.getSelectedItem());
+        String nim = txtNim.getText().trim();
+        String nama = txtNama.getText().trim();
+        String prodi = String.valueOf(cmbProdi.getSelectedItem());
         String rawAngkatan = txtAngkatan.getText().trim();
+        String email = txtEmail.getText().trim();
 
-        if (nim.isEmpty() || nama.isEmpty() || rawAngkatan.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Semua kolom wajib diisi!",
-                "Peringatan", JOptionPane.WARNING_MESSAGE);
+        if (nim.isEmpty() || nama.isEmpty()
+                || rawAngkatan.isEmpty() || email.isEmpty()) {
+
+            JOptionPane.showMessageDialog(this,
+                "Semua kolom wajib diisi!",
+                "Peringatan",
+                JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        String sql = "INSERT INTO tb_mahasiswa (nim, nama, prodi, angkatan) VALUES (?, ?, ?, ?)";
+        if (!email.contains("@")) {
+            JOptionPane.showMessageDialog(this,
+                "Email harus mengandung karakter @!",
+                "Validasi Email",
+                JOptionPane.WARNING_MESSAGE);
+            txtEmail.requestFocus();
+            return;
+        }
+
+        String sql = "INSERT INTO tb_mahasiswa "
+                + "(nim, nama, prodi, angkatan, email) "
+                + "VALUES (?, ?, ?, ?, ?)";
+
         try (Connection conn = KoneksiDB.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -245,20 +283,33 @@ public class DialogMahasiswaDB extends javax.swing.JDialog {
             ps.setString(2, nama);
             ps.setString(3, prodi);
             ps.setInt(4, Integer.parseInt(rawAngkatan));
+            ps.setString(5, email);
+
             ps.executeUpdate();
 
-            JOptionPane.showMessageDialog(this, "Data berhasil disimpan ke MySQL!");
+            JOptionPane.showMessageDialog(this,
+                "Data berhasil disimpan ke MySQL!");
+
             tampilData();
             resetForm();
+
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Angkatan harus berupa angka tahun (contoh: 2026)!",
-                "Input Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                "Angkatan harus berupa angka tahun!",
+                "Input Error",
+                JOptionPane.ERROR_MESSAGE);
+
         } catch (SQLIntegrityConstraintViolationException e) {
-            JOptionPane.showMessageDialog(this, "NIM " + nim + " sudah terdaftar di database!",
-                "NIM Duplikat", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                "NIM " + nim + " sudah terdaftar!",
+                "NIM Duplikat",
+                JOptionPane.WARNING_MESSAGE);
+
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(this, "Gagal menyimpan: " + e.getMessage(),
-                "Database Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                "Gagal menyimpan: " + e.getMessage(),
+                "Database Error",
+                JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnSimpanActionPerformed
 
@@ -269,7 +320,13 @@ public class DialogMahasiswaDB extends javax.swing.JDialog {
 
     private void btnResetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResetActionPerformed
         // TODO add your handling code here:
-        resetForm();
+        txtNim.setText("");
+        txtNama.setText("");
+        cmbProdi.setSelectedIndex(0);
+        txtAngkatan.setText("2026");
+        txtEmail.setText("");
+
+        txtNim.requestFocus();
     }//GEN-LAST:event_btnResetActionPerformed
 
     private void btnTutupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTutupActionPerformed
@@ -333,12 +390,14 @@ public class DialogMahasiswaDB extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblStatusDB;
     private javax.swing.JTable tblMahasiswa;
     private javax.swing.JTextField txtAngkatan;
+    private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtNama;
     private javax.swing.JTextField txtNim;
     // End of variables declaration//GEN-END:variables
