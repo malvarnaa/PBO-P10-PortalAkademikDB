@@ -7,7 +7,7 @@ package model;
 public class UserSession {
     private final String username;
     private final String namaLengkap;
-    private final String role; // "Admin" atau "Dosen"
+    private final String role; // "Admin", "Dosen", atau "Mahasiswa"
 
     public UserSession(String u, String n, String r) {
         this.username = u;
@@ -15,7 +15,15 @@ public class UserSession {
         this.role = r;
     }
 
-    public String getUsername()    { return username; }
-    public String getNamaLengkap() { return namaLengkap; }
-    public String getRole()        { return role; }
+    public String getUsername() {
+        return username;
+    }
+
+    public String getNamaLengkap() {
+        return namaLengkap;
+    }
+
+    public String getRole() {
+        return role;
+    }
 }
